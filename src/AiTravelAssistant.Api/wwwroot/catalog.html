@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Travel Assistant — каталог</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", Arial, sans-serif; color:#172437; background:#f3f6fa; }
+    * { box-sizing:border-box; } body { margin:0; }
+    header { background:#10243a; color:white; padding:22px max(24px, calc((100% - 1240px)/2)); display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    header strong { font-size:19px; } header span { color:#b7c8da; font-size:14px; }
+    nav { display:flex; gap:8px; margin-left:auto; } nav a { color:#d5e5f5; text-decoration:none; padding:8px 11px; border-radius:7px; font-size:14px; } nav a.active, nav a:hover { background:#29435d; color:white; }
+    main { max-width:1240px; margin:30px auto; padding:0 20px; display:grid; grid-template-columns:minmax(320px, 390px) minmax(0,1fr); gap:20px; align-items:start; }
+    .card { background:white; border:1px solid #e1e8f0; border-radius:14px; padding:22px; box-shadow:0 4px 18px #122a4410; }
+    h1 { font-size:24px; margin:0 0 8px; } h2 { font-size:17px; margin:0 0 18px; } p { color:#68788c; font-size:13px; line-height:1.5; margin:0 0 18px; }
+    label { display:block; font-size:12px; font-weight:650; color:#526174; margin-bottom:6px; }
+    input, select, textarea { width:100%; border:1px solid #d5deea; border-radius:8px; padding:9px 10px; font:inherit; font-size:14px; background:white; color:#172437; }
+    textarea { min-height:64px; resize:vertical; } .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .field { min-width:0; } .full { grid-column:1/-1; }
+    .check { display:flex; align-items:center; gap:8px; color:#46566b; font-size:13px; margin:14px 0; } .check input { width:auto; }
+    button { border:0; border-radius:8px; padding:10px 14px; font:inherit; font-weight:650; cursor:pointer; }
+    .primary { color:white; background:#1769c2; } .secondary { color:#20558c; background:#eaf3fd; } .danger { color:#a83232; background:#fff0f0; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; } .status { min-height:18px; font-size:13px; color:#607087; margin-top:10px; }
+    .notice { padding:12px; border-radius:8px; color:#6f5208; background:#fff6df; font-size:13px; margin-bottom:15px; }
+    .summary { color:#68788c; font-size:13px; margin:0 0 14px; }
+    .table-wrap { overflow:auto; } table { width:100%; border-collapse:collapse; font-size:13px; min-width:850px; }
+    th { text-align:left; color:#627186; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:9px 8px; border-bottom:1px solid #dfe6ef; }
+    td { padding:11px 8px; border-bottom:1px solid #edf1f5; vertical-align:top; } tr:hover td { background:#fafcff; }
+    .service { font-weight:650; color:#20324a; } .muted { color:#758397; font-size:12px; margin-top:3px; }
+    .badge { display:inline-block; border-radius:99px; padding:4px 8px; font-size:11px; background:#fff3d4; color:#785b0c; white-space:nowrap; }
+    .badge.confirmed { background:#e5f6eb; color:#27663d; } .row-actions { display:flex; gap:5px; }
+    .row-actions button { padding:6px 8px; font-size:12px; }
+    @media(max-width:900px) { main { grid-template-columns:1fr; margin-top:18px; } }
+  </style>
+</head>
+<body>
+  <header><strong>AI Travel Assistant</strong><span>Каталог предложений и поставщики</span><nav><a href="/">Запросы</a><a class="active" href="/catalog.html">Каталог и поставщики</a></nav></header>
+  <main>
+    <section class="card">
+      <h1 id="formTitle">Новое предложение</h1>
+      <p>Укажите закупочную цену, поставщика, источник и период действия. Наличие попадёт в подбор только после подтверждения.</p>
+      <form id="offerForm">
+        <div class="grid">
+          <div class="field full"><label for="serviceName">Название услуги</label><input id="serviceName" maxlength="200" required></div>
+          <div class="field"><label for="type">Категория</label><select id="type"><option value="Hotel">Отель</option><option value="Flight">Перелёт</option><option value="Transfer">Трансфер</option><option value="Excursion">Экскурсия</option></select></div>
+          <div class="field"><label for="destination">Направление</label><input id="destination" maxlength="100" required></div>
+          <div class="field"><label for="hotelCategory">Звёзды отеля</label><select id="hotelCategory"><option value="">Не применимо</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <div class="field"><label for="mealPlan">Питание</label><select id="mealPlan"><option value="">Не указано</option><option>AI</option><option>BB</option><option>HB</option><option>FB</option><option>RO</option></select></div>
+          <div class="field full"><label for="description">Описание</label><textarea id="description" maxlength="2000"></textarea></div>
+          <div class="field full"><label for="supplierName">Поставщик</label><input id="supplierName" maxlength="200" required></div>
+          <div class="field"><label for="unitPrice">Закупочная цена</label><input id="unitPrice" type="number" min="0.01" step="0.01" required></div>
+          <div class="field"><label for="currency">Валюта</label><select id="currency"><option>RUB</option><option>EUR</option><option>USD</option></select></div>
+          <div class="field"><label for="pricingUnit">Цена за</label><select id="pricingUnit"><option value="PerNight">Ночь</option><option value="PerPerson">Человека</option><option value="PerBooking">Бронирование</option></select></div>
+          <div class="field"><label for="quantity">Количество</label><input id="quantity" type="number" min="0" value="0" required></div>
+          <div class="field"><label for="validFrom">Действует с</label><input id="validFrom" type="date" required></div>
+          <div class="field"><label for="validTo">Действует до</label><input id="validTo" type="date" required></div>
+          <div class="field"><label for="lastUpdatedAt">Дата обновления цены</label><input id="lastUpdatedAt" type="date"></div>
+          <div class="field full"><label for="sourceReference">Источник цены</label><input id="sourceReference" maxlength="500" placeholder="Договор, прайс-лист, ссылка или файл" required></div>
+        </div>
+        <label class="check"><input id="availabilityConfirmed" type="checkbox"> Наличие подтверждено поставщиком</label>
+        <div class="actions"><button class="primary" type="submit">Сохранить</button><button class="secondary" id="resetButton" type="button">Очистить форму</button></div>
+        <div id="formStatus" class="status" role="status"></div>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Предложения поставщиков</h2>
+      <div class="notice">Демо-предложения в списке не подтверждают фактическую цену или наличие. Для подбора используются только предложения в RUB с подтверждённым наличием.</div>
+      <div id="summary" class="summary">Загрузка каталога…</div>
+      <div class="table-wrap"><table><thead><tr><th>Услуга</th><th>Поставщик</th><th>Цена и условия</th><th>Наличие</th><th>Источник и обновление</th><th></th></tr></thead><tbody id="offers"></tbody></table></div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let editingId = null;
+    const ids = ["serviceName", "type", "destination", "hotelCategory", "mealPlan", "description", "supplierName", "unitPrice", "currency", "pricingUnit", "quantity", "validFrom", "validTo", "lastUpdatedAt", "sourceReference", "availabilityConfirmed"];
+    async function api(url, options = {}) {
+      const response = await fetch(url, { ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+      if (!response.ok) throw new Error((await response.text()) || `Ошибка HTTP ${response.status}`);
+      return response.status === 204 ? null : response.json();
+    }
+    const date = (value) => value || "";
+    function resetForm() { editingId = null; $("offerForm").reset(); $("quantity").value = 0; $("formTitle").textContent = "Новое предложение"; $("formStatus").textContent = ""; }
+    function editOffer(offer) {
+      editingId = offer.id;
+      const values = { serviceName:offer.serviceName, type:offer.type, destination:offer.destination, hotelCategory:offer.hotelCategory ?? "", mealPlan:offer.mealPlan ?? "", description:offer.description, supplierName:offer.supplierName, unitPrice:offer.unitPrice, currency:offer.currency, pricingUnit:offer.pricingUnit, quantity:offer.availableQuantity, validFrom:date(offer.validFrom), validTo:date(offer.validTo), lastUpdatedAt:date(offer.lastUpdatedAt), sourceReference:offer.sourceReference, availabilityConfirmed:offer.availabilityConfirmed };
+      for (const id of ids) $(id).type === "checkbox" ? $(id).checked = values[id] : $(id).value = values[id];
+      $("formTitle").textContent = `Изменить предложение #${offer.id}`; $("formStatus").textContent = ""; window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function cellText(text, className) { const el=document.createElement("div"); el.textContent=text ?? "—"; if(className) el.className=className; return el; }
+    async function loadCatalog() {
+      const offers = await api("/api/catalog"); const tbody=$("offers"); tbody.replaceChildren();
+      const suppliers = new Set(offers.map(x=>x.supplierId));
+      $("summary").textContent = `${offers.length} предложений · ${suppliers.size} поставщиков`;
+      for (const offer of offers) {
+        const row=document.createElement("tr");
+        const service=document.createElement("td"); service.append(cellText(offer.serviceName,"service"),cellText(`${offer.destination} · ${offer.type}${offer.hotelCategory ? ` · ${offer.hotelCategory}★` : ""}${offer.mealPlan ? ` · ${offer.mealPlan}` : ""}`,"muted"),cellText(offer.description,"muted"));
+        const supplier=document.createElement("td"); supplier.textContent=offer.supplierName;
+        const price=document.createElement("td"); price.append(cellText(`${Number(offer.unitPrice).toLocaleString("ru-RU")} ${offer.currency}`,"service"),cellText(`${offer.pricingUnit} · ${offer.validFrom} — ${offer.validTo}`,"muted"));
+        const availability=document.createElement("td"); const badge=document.createElement("span"); badge.className=`badge ${offer.availabilityConfirmed ? "confirmed" : ""}`; badge.textContent=offer.availabilityConfirmed ? `Подтверждено · ${offer.availableQuantity}` : "Не подтверждено"; availability.append(badge);
+        const source=document.createElement("td"); source.append(cellText(offer.sourceReference),cellText(offer.lastUpdatedAt ? `Цена обновлена: ${offer.lastUpdatedAt}` : "Дата обновления не указана","muted"));
+        const actions=document.createElement("td"); const buttons=document.createElement("div"); buttons.className="row-actions";
+        const edit=document.createElement("button"); edit.className="secondary"; edit.textContent="Изменить"; edit.addEventListener("click",()=>editOffer(offer));
+        const remove=document.createElement("button"); remove.className="danger"; remove.textContent="Удалить"; remove.addEventListener("click",async()=>{if(!confirm(`Удалить предложение «${offer.serviceName}»?`))return; try{await api(`/api/catalog/${offer.id}`,{method:"DELETE"});if(editingId===offer.id)resetForm();await loadCatalog()}catch(error){$("formStatus").textContent=error.message}});
+        buttons.append(edit,remove); actions.append(buttons); row.append(service,supplier,price,availability,source,actions); tbody.append(row);
+      }
+    }
+    $("offerForm").addEventListener("submit",async(event)=>{
+      event.preventDefault(); const status=$("formStatus"); status.textContent="Сохраняю…";
+      const val=(id)=>$(id).value.trim(); const body={serviceName:val("serviceName"),type:val("type"),destination:val("destination"),description:val("description")||null,hotelCategory:val("hotelCategory")===""?null:Number(val("hotelCategory")),mealPlan:val("mealPlan")||null,supplierName:val("supplierName"),unitPrice:Number(val("unitPrice")),currency:val("currency"),pricingUnit:val("pricingUnit"),availableQuantity:Number(val("quantity")),availabilityConfirmed:$("availabilityConfirmed").checked,validFrom:val("validFrom"),validTo:val("validTo"),lastUpdatedAt:val("lastUpdatedAt")||null,sourceReference:val("sourceReference")};
+      try{const id=editingId;await api(id?`/api/catalog/${id}`:"/api/catalog",{method:id?"PUT":"POST",body:JSON.stringify(body)});resetForm();status.textContent="Предложение сохранено.";await loadCatalog()}catch(error){status.textContent=error.message}
+    });
+    $("resetButton").addEventListener("click",resetForm);
+    loadCatalog().catch(error=>{$("summary").textContent=error.message});
+  </script>
+</body>
+</html>

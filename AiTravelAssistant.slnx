@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AiTravelAssistant.Api/AiTravelAssistant.Api.csproj" />
+    <Project Path="src/AiTravelAssistant.Application/AiTravelAssistant.Application.csproj" />
+    <Project Path="src/AiTravelAssistant.Domain/AiTravelAssistant.Domain.csproj" />
+    <Project Path="src/AiTravelAssistant.Infrastructure/AiTravelAssistant.Infrastructure.csproj" />
+    <Project Path="src/AiTravelAssistant.TelegramBot/AiTravelAssistant.TelegramBot.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AiTravelAssistant.Application.Tests/AiTravelAssistant.Application.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Travel Assistant — запросы</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #172437; background: #f3f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #10243a; color: white; padding: 22px max(24px, calc((100% - 1180px)/2)); display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    header strong { font-size: 19px; } header span { color: #b7c8da; margin-left: 12px; font-size: 14px; }
+    header nav { display:flex; gap:8px; margin-left:auto; } header nav a { color:#d5e5f5; text-decoration:none; padding:8px 11px; border-radius:7px; font-size:14px; } header nav a.active, header nav a:hover { background:#29435d; color:white; }
+    main { max-width: 1180px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; }
+    .card { background: white; border: 1px solid #e1e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 18px #122a4410; }
+    h1 { font-size: 24px; margin: 0 0 7px; } h2 { font-size: 17px; margin: 0 0 18px; }
+    .subtle { color: #6a7889; font-size: 14px; margin: 0 0 22px; }
+    label { display: block; color: #526174; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+    textarea, input, select { font: inherit; color: #172437; border: 1px solid #d5deea; border-radius: 8px; width: 100%; padding: 10px 11px; background: white; }
+    textarea:focus, input:focus, select:focus { outline: 2px solid #afcef8; border-color: #3c82dd; }
+    textarea { min-height: 100px; resize: vertical; }
+    button { border: 0; border-radius: 8px; padding: 11px 16px; font: inherit; font-weight: 650; cursor: pointer; }
+    .primary { color: white; background: #1769c2; } .secondary { color: #20558c; background: #eaf3fd; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 15px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+    .wide { grid-column: 1 / -1; }
+    .missing { margin-top: 18px; padding: 12px 14px; border-radius: 8px; background: #fff6df; color: #765508; font-size: 13px; }
+    .missing.complete { background: #e9f8ef; color: #236239; }
+    .request-list { display: grid; gap: 8px; max-height: 70vh; overflow-y: auto; }
+    .request-item { text-align: left; background: #f7f9fc; border: 1px solid #e1e8f0; color: #25364a; padding: 12px; }
+    .request-item.active { border-color: #4388d5; background: #edf5ff; }
+    .request-item small { display: block; color: #6c7b8d; font-weight: 400; margin-top: 5px; }
+    .status { color: #607087; font-size: 13px; min-height: 18px; }
+    @media (max-width: 780px) { main { grid-template-columns: 1fr; margin-top: 18px; } .fields { grid-template-columns: 1fr; } .wide { grid-column: auto; } .request-list { max-height: 300px; } }
+  </style>
+</head>
+<body>
+  <header><strong>AI Travel Assistant</strong><span>Рабочее место менеджера</span><nav><a class="active" href="/">Запросы</a><a href="/catalog.html">Каталог и поставщики</a></nav></header>
+  <main>
+    <section class="card">
+      <h1>Запрос клиента</h1>
+      <p class="subtle">Введите пожелания клиента. Извлечённые параметры можно проверить и изменить перед подбором.</p>
+      <label for="requestText">Запрос в свободной форме</label>
+      <textarea id="requestText" placeholder="Например: Семья из трёх человек хочет поехать в Турцию в июле на 7 ночей…"></textarea>
+      <div class="actions">
+        <button id="createButton" class="primary">Распознать и сохранить</button>
+        <span id="createStatus" class="status" role="status"></span>
+      </div>
+
+      <form id="requirementsForm" hidden>
+        <h2 style="margin-top:28px">Проверьте параметры</h2>
+        <div class="fields">
+          <div><label for="destination">Направление</label><input id="destination" maxlength="100"></div>
+          <div><label for="travelers">Количество туристов</label><input id="travelers" type="number" min="1"></div>
+          <div><label for="nights">Ночей</label><input id="nights" type="number" min="1"></div>
+          <div><label for="budget">Бюджет, ₽</label><input id="budget" type="number" min="1" step="1"></div>
+          <div><label for="departureFrom">Дата начала периода</label><input id="departureFrom" type="date"></div>
+          <div><label for="departureTo">Дата конца периода</label><input id="departureTo" type="date"></div>
+          <div><label for="hotelCategory">Категория отеля</label><select id="hotelCategory"><option value="">Не указана</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="mealPlan">Питание</label><select id="mealPlan"><option value="">Не указано</option><option value="AI">All Inclusive (AI)</option><option value="BB">Завтрак (BB)</option><option value="HB">Полупансион (HB)</option><option value="FB">Полный пансион (FB)</option><option value="RO">Без питания (RO)</option></select></div>
+        </div>
+        <div id="missingFields" class="missing"></div>
+        <div class="actions">
+          <button class="primary" type="submit">Сохранить параметры</button>
+          <span id="editStatus" class="status" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>Сохранённые запросы</h2>
+      <div id="requestList" class="request-list"><span class="status">Загрузка…</span></div>
+    </aside>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let activeId = null;
+    const fields = ["destination", "travelers", "nights", "departureFrom", "departureTo", "budget", "hotelCategory", "mealPlan"];
+
+    async function api(url, options = {}) {
+      const response = await fetch(url, { ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(detail || `Ошибка HTTP ${response.status}`);
+      }
+      return response.status === 204 ? null : response.json();
+    }
+
+    function showRequest(request) {
+      activeId = request.id;
+      const r = request.requirements;
+      $("requestText").value = request.originalText;
+      $("destination").value = r.destination ?? "";
+      $("travelers").value = r.travelers ?? "";
+      $("nights").value = r.nights ?? "";
+      $("departureFrom").value = r.departureFrom ?? "";
+      $("departureTo").value = r.departureTo ?? "";
+      $("budget").value = r.maxBudgetRub ?? "";
+      $("hotelCategory").value = r.hotelCategory ?? "";
+      $("mealPlan").value = r.mealPlan ?? "";
+      $("requirementsForm").hidden = false;
+      showMissing(r.missingFields || []);
+      document.querySelectorAll(".request-item").forEach((item) => item.classList.toggle("active", Number(item.dataset.id) === activeId));
+    }
+
+    function showMissing(missing) {
+      const box = $("missingFields");
+      box.classList.toggle("complete", missing.length === 0);
+      box.textContent = missing.length ? `Нужно уточнить: ${missing.join(", ")}` : "Все основные параметры заполнены.";
+    }
+
+    async function loadRequests(selectId = activeId) {
+      const requests = await api("/api/requests");
+      const list = $("requestList");
+      list.replaceChildren();
+      if (!requests.length) { list.innerHTML = '<span class="status">Пока нет сохранённых запросов.</span>'; return; }
+      for (const request of requests) {
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "request-item"; button.dataset.id = request.id;
+        const title = document.createElement("span"); title.textContent = request.requirements.destination || request.originalText.slice(0, 55);
+        const meta = document.createElement("small");
+        const date = new Date(request.createdAtUtc).toLocaleString("ru-RU");
+        meta.textContent = `${date} · ${request.requirements.missingFields.length ? "нужно уточнение" : "параметры заполнены"}`;
+        button.append(title, meta); button.addEventListener("click", () => showRequest(request)); list.append(button);
+      }
+      if (selectId) {
+        const selected = requests.find((x) => x.id === selectId);
+        if (selected) showRequest(selected);
+      }
+    }
+
+    $("createButton").addEventListener("click", async () => {
+      const button = $("createButton"); const status = $("createStatus");
+      button.disabled = true; status.textContent = "Сохраняю…";
+      try {
+        const request = await api("/api/requests", { method: "POST", body: JSON.stringify({ text: $("requestText").value }) });
+        showRequest(request); await loadRequests(request.id); status.textContent = "Запрос сохранён.";
+      } catch (error) { status.textContent = error.message; }
+      finally { button.disabled = false; }
+    });
+
+    $("requirementsForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = $("editStatus"); status.textContent = "Сохраняю…";
+      const value = (id) => $(id).value.trim();
+      const number = (id) => value(id) === "" ? null : Number(value(id));
+      const body = {
+        destination: value("destination") || null,
+        travelers: number("travelers"), nights: number("nights"),
+        departureFrom: value("departureFrom") || null, departureTo: value("departureTo") || null,
+        maxBudgetRub: number("budget"), hotelCategory: number("hotelCategory"), mealPlan: value("mealPlan") || null
+      };
+      try {
+        const request = await api(`/api/requests/${activeId}/requirements`, { method: "PUT", body: JSON.stringify(body) });
+        showRequest(request); await loadRequests(request.id); status.textContent = "Изменения сохранены.";
+      } catch (error) { status.textContent = error.message; }
+    });
+
+    loadRequests().catch((error) => { $("requestList").textContent = error.message; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\bin\Debug\net10.0\AiTravelAssistant.Domain.deps.json
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\bin\Debug\net10.0\AiTravelAssistant.Domain.dll
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\bin\Debug\net10.0\AiTravelAssistant.Domain.pdb
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.AssemblyInfoInputs.cache
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.AssemblyInfo.cs
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.sourcelink.json
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.dll
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\refint\AiTravelAssistant.Domain.dll
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\AiTravelAssistant.Domain.pdb
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\src\AiTravelAssistant.Domain\obj\Debug\net10.0\ref\AiTravelAssistant.Domain.dll
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\build-check\AiTravelAssistant.Domain.deps.json
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\build-check\AiTravelAssistant.Domain.dll
+C:\Users\User\Desktop\ai_agent\tourist_agent_bot\build-check\AiTravelAssistant.Domain.pdb
